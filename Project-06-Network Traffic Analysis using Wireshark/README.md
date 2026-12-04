@@ -308,9 +308,9 @@ These observables are not confirmed malicious indicators of compromise (IOCs). S
 
 | File | Description |
 | --- | --- |
-| [network-indicators.csv](network-indicators.csv) | Structured register of 14 network observables, evidence references and confidence assessments |
-| [incident-timeline.csv](incident-timeline.csv) | 16 entries covering setup, packet activity, graph observations and analyst disposition |
-| [incident-investigation.md](incident-investigation.md) | Detailed SOC incident investigation report |
+| [network-indicators.csv](evidence/network-indicators.csv) | Structured register of 14 network observables, evidence references and confidence assessments |
+| [incident-timeline.csv](evidence/incident-timeline.csv) | 16 entries covering setup, packet activity, graph observations and analyst disposition |
+| [incident-investigation.md](reports/incident-investigation.md) | Detailed SOC incident investigation report |
 
 ## 7. Final Assessment and Response
 
