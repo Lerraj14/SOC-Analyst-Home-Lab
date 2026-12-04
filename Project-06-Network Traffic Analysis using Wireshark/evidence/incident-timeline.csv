@@ -1,0 +1,17 @@
+event_id,time_basis,timestamp_or_capture_offset,frame_or_reference,source,destination,event,evidence,assessment
+EVT-001,Not shown,,Setup,,,Wireshark 5.0.0 launched; VMnet8 interface available,01-wireshark-installation,Capture environment ready; setup timestamp not shown
+EVT-002,Not shown,,Connectivity test,Windows client,192.168.189.134,Four ping replies; zero packet loss; TTL 64,02-network-connectivity,Successful basic connectivity; exact relationship to capture not established
+EVT-003,Capture-relative seconds,39.056908000,33,192.168.189.1,192.168.189.134,ICMP echo request,03-icmp-traffic-analysis,Start of visible ICMP exchange
+EVT-004,Capture-relative seconds,39.057199500,34,192.168.189.134,192.168.189.1,ICMP echo reply,03-icmp-traffic-analysis,Successful response
+EVT-005,Capture-relative seconds,40.065646200 to 42.081514700,35-40,Both lab endpoints,Both lab endpoints,Three additional ICMP request/reply pairs,03-icmp-traffic-analysis,Four total visible request/reply pairs across frames 33-40
+EVT-006,Capture-relative seconds,194.526145700,173,192.168.189.1:58917,192.168.189.134:8080,TCP SYN,04-tcp-handshake-analysis,Client initiates connection
+EVT-007,Capture-relative seconds,194.526378000,174,192.168.189.134:8080,192.168.189.1:58917,TCP SYN-ACK,04-tcp-handshake-analysis,Server acknowledges connection request
+EVT-008,Capture-relative seconds,194.526439500,175,192.168.189.1:58917,192.168.189.134:8080,TCP ACK,04-tcp-handshake-analysis,Three-way handshake completed
+EVT-009,Capture-relative seconds,194.526576600,176,192.168.189.1:58917,192.168.189.134:8080,HTTP GET /beacon.txt; curl/8.22.0,05-http-traffic-analysis,Plaintext request identified
+EVT-010,Capture-relative seconds,194.533002700,179,192.168.189.134:8080,192.168.189.1:58917,HTTP/1.0 200 OK; text/plain,04-tcp-handshake-analysis; 06-tcp-stream-analysis,Successful response; stream contains authorized lab marker
+EVT-011,HTTP server Date header (UTC),2026-12-04T13:21:30Z,TCP stream 0,192.168.189.134:8080,192.168.189.1:58917,Server-reported response date,06-tcp-stream-analysis,Same HTTP exchange as EVT-010; not an independent event or verified capture timestamp
+EVT-012,Capture-relative seconds,194.533099400 to 194.533599300,180-182,Both lab endpoints,Both lab endpoints,FIN/ACK and ACK packets,04-tcp-handshake-analysis,Connection teardown observed
+EVT-013,Capture-relative seconds (approximate),1589 to 1634,I/O graph,Not individually shown,Not individually shown,First cluster of regularly spaced /beacon.txt traffic spikes,07-beaconing-pattern-analysis,Approximate 5-second periodicity; exact endpoints and count need raw capture verification
+EVT-014,Capture-relative seconds (approximate),1657 to 1703,I/O graph,Not individually shown,Not individually shown,Second cluster of regularly spaced /beacon.txt traffic spikes,07-beaconing-pattern-analysis,Repeated beacon-like pattern; visual estimate only
+EVT-015,Not shown,,ATT&CK Navigator,,,Mapped simulated web-protocol behavior to T1071.001,08-mitre-attack-mapping,Educational behavioral mapping; not proof of actual C2
+EVT-016,Not shown,,Analyst disposition,,,Documented authorized network simulation,incident-investigation.md,Benign positive (analyst assessment); closed for reviewed lab scope

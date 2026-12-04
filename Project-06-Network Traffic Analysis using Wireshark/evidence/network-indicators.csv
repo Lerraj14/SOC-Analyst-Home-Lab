@@ -1,0 +1,15 @@
+indicator_id,indicator_type,value,role_or_context,protocol,evidence,assessment,confidence
+NET-001,IPv4 address,192.168.189.1,Windows client on VMware VMnet8,ICMP/TCP/HTTP,03-icmp-traffic-analysis; 04-tcp-handshake-analysis; 05-http-traffic-analysis,Authorized private lab endpoint; not a malicious IOC,High
+NET-002,IPv4 address,192.168.189.134,Ubuntu lab server,ICMP/TCP/HTTP,02-network-connectivity; 04-tcp-handshake-analysis; 06-tcp-stream-analysis,Authorized private lab endpoint; not a malicious IOC,High
+NET-003,TCP destination port,8080,HTTP service on lab server,TCP/HTTP,04-tcp-handshake-analysis; 05-http-traffic-analysis,Lab web service; port alone is not suspicious,High
+NET-004,TCP source port,58917,Client port for observed stream 0,TCP,04-tcp-handshake-analysis,Connection-specific ephemeral port; not a persistent IOC,High
+NET-005,HTTP request URI,/beacon.txt,Requested resource used in beaconing exercise,HTTP,05-http-traffic-analysis; 07-beaconing-pattern-analysis,Simulation-specific observable; not a confirmed malicious IOC,High
+NET-006,URL,http://192.168.189.134:8080/beacon.txt,Full observed request URL,HTTP,05-http-traffic-analysis; 06-tcp-stream-analysis,Authorized internal lab URL,High
+NET-007,HTTP method,GET,Client requests lab resource,HTTP,05-http-traffic-analysis; 06-tcp-stream-analysis,Common legitimate method; contextual evidence only,High
+NET-008,HTTP user agent,curl/8.22.0,Client header observed in request,HTTP,05-http-traffic-analysis; 06-tcp-stream-analysis,Legitimate command-line HTTP client; not inherently malicious,High
+NET-009,HTTP server header,SimpleHTTP/0.6 Python/3.14.4,Server header in response,HTTP,06-tcp-stream-analysis,Self-reported server software; not independently verified,High (header observed)
+NET-010,HTTP status,200 OK,Successful response to GET request,HTTP,04-tcp-handshake-analysis; 06-tcp-stream-analysis,Successful lab resource retrieval,High
+NET-011,Payload marker,SOC-LAB-P06 - Authorized network simulation,Plaintext response body,HTTP,06-tcp-stream-analysis,Explicit lab simulation marker,High
+NET-012,Traffic periodicity,Approximately 5 seconds,Regular spikes in two clusters; visual estimate,HTTP,07-beaconing-pattern-analysis,Beacon-like pattern; exact request timing requires PCAP,Moderate
+NET-013,Traffic volume,Approximately 246 bytes per 1-second bin,Peak filtered traffic volume estimated visually,HTTP,07-beaconing-pattern-analysis,Graph byte count; not HTTP body size or proof of exfiltration,Moderate
+NET-014,HTTP response content type,text/plain,Response header for requested file,HTTP,06-tcp-stream-analysis,Readable plaintext lab response,High
