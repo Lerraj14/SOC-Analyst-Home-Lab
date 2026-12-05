@@ -60,7 +60,7 @@ flowchart LR
 
 The Wazuh Endpoints dashboard displayed two active agents: `SOC-Ubuntu-01` and `SOC-Windows-01`. No agents were shown as disconnected, pending, or never connected in the captured view.
 
-![01 – Lab environment and active agents](screenshots/01-lab-environment.webp)
+![01 – Lab environment and active agents](screenshots/01-lab-environment.png)
 
 ## 3. Incident Simulation and Detection
 
@@ -76,7 +76,7 @@ Account:     soc-ir-test
 Behavior:    Failed password attempts followed by successful authentication
 ```
 
-![02 – Controlled incident simulation](screenshots/02-incident-simulation.webp)
+![02 – Controlled incident simulation](screenshots/02-incident-simulation.png)
 
 ### Phase 3 – Wazuh Alert Detection
 
@@ -92,7 +92,7 @@ Wazuh generated authentication-related alerts for the Ubuntu endpoint, including
 
 The repeated authentication failures justified investigation. A SIEM rule level is not the same as an organization's incident priority; P2 was assigned separately for this simulated scenario. Some earlier alerts concerned a different attempted username and were not treated as failures against `soc-ir-test`.
 
-![03 – Wazuh authentication alerts](screenshots/03-wazuh-alert-detection.webp)
+![03 – Wazuh authentication alerts](screenshots/03-wazuh-alert-detection.png)
 
 ## 4. Technical Investigation and Evidence Correlation
 
@@ -116,7 +116,7 @@ I expanded an SSH authentication failure alert to examine the associated user, s
 
 The expanded alert showed a failed password for the test account from the Windows lab source. The raw log and dashboard display timestamps differ slightly; the timeline below uses the endpoint event times rather than treating SIEM display time as an identical timestamp.
 
-![04 – Detailed Wazuh alert investigation](screenshots/04-alert-investigation.webp)
+![04 – Detailed Wazuh alert investigation](screenshots/04-alert-investigation.png)
 
 ### Phase 5 – Successful Login Correlation
 
@@ -170,7 +170,7 @@ I documented `SOC-IR-007` as a suspected SSH account compromise and assigned a s
 
 The screenshot shows the initial ticket while it was under investigation, with the source IP still a placeholder. The correlated value is `192.168.189.1`, as established by the alert and endpoint logs. No real escalation or external notification was performed.
 
-![06 – Incident ticket and escalation](screenshots/06-incident-escalation.webp)
+![06 – Incident ticket and escalation](screenshots/06-incident-escalation.png)
 
 ### Phase 7 – Containment and Verification
 
@@ -193,7 +193,7 @@ ps -u soc-ir-test
 
 No processes were listed at verification time; this does not prove an active session was forcibly terminated. A separate post-containment SSH attempt is not included in the evidence.
 
-![07 – Account containment and verification](screenshots/07-containment-action.webp)
+![07 – Account containment and verification](screenshots/07-containment-action.png)
 
 ### Phase 8 – Recovery Validation
 
@@ -216,7 +216,7 @@ sudo systemctl is-active wazuh-agent
 
 The cleanup output establishes that the named account was already absent at that point; it does not show a successful deletion command or prove when it was removed. Active service status is evidence of local service health, not a complete end-to-end recovery or telemetry-delivery test.
 
-![08 – Post-containment service health validation](screenshots/08-recovery-validation.webp)
+![08 – Post-containment service health validation](screenshots/08-recovery-validation.png)
 
 ## 7. MITRE ATT&CK Mapping and Final Assessment
 
